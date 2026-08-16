@@ -19,7 +19,7 @@
 
   # 2. Frontend Web Service (Next.js)
   - type: web
-    name: fitforge-frontend
+    name: fitforge
     runtime: node
     plan: free
     rootDir: frontend
