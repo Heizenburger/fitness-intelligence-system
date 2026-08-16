@@ -6,17 +6,21 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY || ''
 });
 
-// Primary high-effort reasoning models for protocol synthesis (e.g. Gemini 2.5 Pro / Flash / 3.7 Flash)
+// Primary high-effort reasoning models for protocol synthesis (Gemini 3.7 Flash as primary)
 const PLAN_MODELS = [
   process.env.GEMINI_PLAN_MODEL,
+  'gemini-3.7-flash',
+  'gemini-3.5-flash',
   'gemini-2.5-pro',
   'gemini-2.5-flash',
   'gemini-2.0-flash'
 ].filter(Boolean);
 
-// Fast responsive models for internal chatbot & live plan modifications (e.g. Gemini 2.0/3.5 Flash-Lite)
+// Fast responsive models for internal chatbot & live plan modifications (Gemini 3.5 Flash Lite as primary)
 const CHAT_MODELS = [
   process.env.GEMINI_CHAT_MODEL,
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash-lite',
   'gemini-2.0-flash-lite',
   'gemini-2.5-flash',
   'gemini-2.0-flash'

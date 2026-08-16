@@ -24,10 +24,12 @@
 FitForge employs a **multi-tier Gemini AI strategy**:
 
 1. **High-Effort Reasoning (Plan & Protocol Synthesis)**:
-   * **Model**: \Gemini 2.5 Pro\ / \Gemini 2.5 Flash\ (\GEMINI_PLAN_MODEL\)
+   * **Primary Model**: \Gemini 3.7 Flash\ (\gemini-3.7-flash\) / \gemini-3.5-flash\
+   * **Cascade**: \gemini-3.7-flash\ → \gemini-3.5-flash\ → \gemini-2.5-pro\ → \gemini-2.5-flash\ → Deterministic Engine
    * **Role**: Deep biometrics reasoning, weekly progressive overload algorithm construction, and budget-constrained nutritional macro synthesis.
 2. **Interactive Real-Time Assistant (Internal AI Coach)**:
-   * **Model**: \Gemini 2.0 Flash-Lite\ / \Gemini 2.5 Flash\ (\GEMINI_CHAT_MODEL\)
+   * **Primary Model**: \Gemini 3.5 Flash Lite\ (\gemini-3.5-flash-lite\) / \gemini-2.5-flash-lite\
+   * **Cascade**: \gemini-3.5-flash-lite\ → \gemini-2.5-flash-lite\ → \gemini-2.0-flash-lite\ → \gemini-2.5-flash\ → Deterministic Guardrails
    * **Role**: Low-latency conversational answers, real-time single-meal/exercise swaps, and domain-guarded health consultations.
 3. **Deterministic Sports Science Engine**:
    * Automatic local fallback providing mathematical Harris-Benedict formulas and progressive overload routines if API quotas or offline mode occurs.
@@ -71,7 +73,7 @@ npm run dev
 pm install\
    * Start Command: \
 ode server.js\
-   * Environment Variables: \GEMINI_API_KEY\, \PORT=5000\, \GEMINI_PLAN_MODEL=gemini-2.5-flash\, \GEMINI_CHAT_MODEL=gemini-2.0-flash-lite\
+   * Environment Variables: \GEMINI_API_KEY\, \PORT=5000\, \GEMINI_PLAN_MODEL=gemini-3.7-flash\, \GEMINI_CHAT_MODEL=gemini-3.5-flash-lite\
 2. **Frontend Service**:
    * Root Directory: \rontend\
    * Build Command: \
